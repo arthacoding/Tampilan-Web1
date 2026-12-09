@@ -1,129 +1,126 @@
 const sidebar = document.getElementById("sidebar");
 const overlay = document.getElementById("overlay");
-const menuToggle = document.getElementById("menuToggle");
 const loginModal = document.getElementById("loginModal");
 const toast = document.getElementById("toast");
+let toastTimer;
 
 function showToast(message) {
   document.getElementById("toastMessage").textContent = message;
   toast.classList.add("show");
-  clearTimeout(window.toastTimer);
-  window.toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
 }
 
-function closeMobileMenu() {
+function closeOverlay() {
   sidebar.classList.remove("open");
-  if (!loginModal.classList.contains("show")) overlay.classList.remove("show");
+  loginModal.classList.remove("show");
+  loginModal.setAttribute("aria-hidden", "true");
+  overlay.classList.remove("show");
 }
 
-menuToggle.addEventListener("click", () => {
+function openLogin() {
+  sidebar.classList.remove("open");
+  loginModal.classList.add("show");
+  loginModal.setAttribute("aria-hidden", "false");
+  overlay.classList.add("show");
+  document.getElementById("emailInput").focus();
+}
+
+document.getElementById("menuToggle").addEventListener("click", () => {
   sidebar.classList.add("open");
   overlay.classList.add("show");
 });
-overlay.addEventListener("click", () => {
-  closeMobileMenu();
-  loginModal.classList.remove("show");
-  overlay.classList.remove("show");
+overlay.addEventListener("click", closeOverlay);
+document.getElementById("loginOpen").addEventListener("click", openLogin);
+document.getElementById("loginOpenTop").addEventListener("click", openLogin);
+document.getElementById("loginClose").addEventListener("click", closeOverlay);
+document.addEventListener("keydown", (event) => {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    document.getElementById("globalSearch").focus();
+  }
+  if (event.key === "Escape") closeOverlay();
 });
 
+// Navigasi halaman demo: tandai bagian menu yang sedang dipilih.
 document.querySelectorAll(".nav-item[data-page]").forEach((item) => {
   item.addEventListener("click", () => {
-    document.querySelectorAll(".nav-item").forEach((nav) => nav.classList.remove("active"));
+    document.querySelectorAll(".nav-item[data-page]").forEach((link) => link.classList.remove("active"));
     item.classList.add("active");
-    const page = item.dataset.page;
-    document.getElementById("pageTitle").innerHTML = page === "Overview"
-      ? "Good morning, Rizky! <span>👋</span>"
-      : `${page} <span>📊</span>`;
-    closeMobileMenu();
+    sidebar.classList.remove("open");
+    if (!loginModal.classList.contains("show")) overlay.classList.remove("show");
   });
 });
 
+// Tema terang/gelap.
 document.getElementById("themeToggle").addEventListener("click", () => {
   document.body.classList.toggle("dark");
-  showToast(document.body.classList.contains("dark") ? "Tema gelap diaktifkan" : "Tema terang diaktifkan");
+  showToast(document.body.classList.contains("dark") ? "Tampilan malam diaktifkan 🌙" : "Tampilan terang diaktifkan ☀️");
 });
 
 document.getElementById("notificationBtn").addEventListener("click", () => {
-  showToast("Anda memiliki 4 notifikasi baru");
+  showToast("Ada cerita kuliner baru untuk dijelajahi! 🍲");
 });
 
-document.getElementById("downloadBtn").addEventListener("click", () => {
-  const csv = "Metric,Value\nRevenue,84254\nCustomers,12640\nOrders,5420\nAvg Order Value,156.20";
-  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "nexus-report.csv";
-  link.click();
-  URL.revokeObjectURL(url);
-  showToast("Laporan berhasil diunduh");
-});
-
-document.getElementById("viewAllBtn").addEventListener("click", () => showToast("Semua pesanan akan ditampilkan"));
-
+// Pencarian hidangan berdasarkan nama, bahan, daerah, atau kategori.
 const searchInput = document.getElementById("globalSearch");
-searchInput.addEventListener("input", () => {
-  const term = searchInput.value.toLower.trim();
-  document.querySelectorAll("#ordersTable tr").forEach((row) => {
-    row.style.display = row.textContent.toLowerCase().includes(term) ? "" : "none";
+const foodCards = [...document.querySelectorAll(".food-card")];
+let activeFilter = "all";
+function filterFoods() {
+  const term = searchInput.value.trim().toLocaleLowerCase("id");
+  let visibleCount = 0;
+  foodCards.forEach((card) => {
+    const matchesText = card.dataset.search.toLocaleLowerCase("id").includes(term)
+      || card.textContent.toLocaleLowerCase("id").includes(term);
+    const matchesCategory = activeFilter === "all" || card.dataset.category === activeFilter;
+    const visible = matchesText && matchesCategory;
+    card.hidden = !visible;
+    if (visible) visibleCount++;
+  });
+  document.getElementById("emptyState").hidden = visibleCount > 0;
+}
+searchInput.addEventListener("input", filterFoods);
+document.querySelectorAll(".category-chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll(".category-chip").forEach((button) => button.classList.remove("active"));
+    chip.classList.add("active");
+    activeFilter = chip.dataset.filter;
+    filterFoods();
   });
 });
-document.addEventListener("keydown", (event) => {
-  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-    event.preventDefault();Default();
-    searchInput.focus();
-  }
-  if (event.key === "Escape") {
-    loginModal.classList.remove("show");
-    overlay.classList.remove("show");
-    closeMobileMenu();
-  }
+
+// Simpan resep favorit (status tersimpan hanya di sesi halaman ini).
+document.querySelectorAll(".save-button").forEach((button) => {
+  button.addEventListener("click", () => {
+    const saved = button.getAttribute("aria-pressed") !== "true";
+    button.setAttribute("aria-pressed", String(saved));
+    button.textContent = saved ? "♥" : "♡";
+    const count = document.getElementById("savedCount");
+    count.textContent = Number(count.textContent) + (saved ? 1 : -1);
+    const foodName = button.closest(".food-card").querySelector("h3").textContent;
+    showToast(saved ? `${foodName} ditambahkan ke favorit ♥` : `${foodName} dihapus dari favorit`);
+  });
 });
 
-function openLogin() {
-  loginModal.classList.add("show");
-  overlay.classList.add("show");
-}
-document.getElementBy("logoutBtn").addEventListener("click", openLogin);
-document.getElementById("loginClose").addEventListener("click", () => {
-  loginModal.classList.remove("show");
-  overlay.classList.remove("show");
+document.querySelectorAll(".detail-button").forEach((button) => {
+  button.addEventListener("click", () => showToast(`Kisah ${button.dataset.food} segera hadir di ensiklopedia!`));
 });
+
 document.getElementById("passwordToggle").addEventListener("click", (event) => {
   const password = document.getElementById("passwordInput");
   const visible = password.type === "text";
   password.type = visible ? "password" : "text";
   event.currentTarget.textContent = visible ? "Lihat" : "Sembunyi";
-});
-document.getElementById("loginForm").addEventListener("submit", (event) => {
-  event.preventDefault();
-  loginModal.classList.remove("show");
-  overlay.classList.remove("show");
-  showToast("Berhasil masuk ke dashboard");
+  event.currentTarget.setAttribute("aria-label", visible ? "Tampilkan kata sandi" : "Sembunyikan kata sandi");
 });
 
-const yearlyValues = [58, 68, 54, 76, 62, 83, 72, 88, 69, 92, 78, 96];
-const monthlyValues = [42, 55, 48, 70, 64, 78];
-function renderChart(values) {
-  const bars = document.getElementById("bars");
-  bars.innerHTML = "";
-  values.forEach((value, index) => {
-    const group = document.createElement("div");
-    group.className = "bar-group";
-    const bar = document.createElement("div");
-    bar.className = `bar${index === values.length - 1 ? " highlight" : ""}`;
-    bar.style.height = `${value}%`;
-    bar.title = `${value}%`;
-    const label = document.createElement("span");
-    label.className = "bar-label";
-    label.style.left = "50%";
-    label.textContent = document.getElementById("chartPeriod").value === "year"
-      ? ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][index]
-      : ["W1","W2","W3","W4","W5","W6"][index];
-    group.append(bar, label);
-    bars.appendChild(group);
-  });
-}
-renderChart(yearlyValues);
-document.getElementById("chartPeriod").addEventListener("change", (event) => {
-  renderChart(event.target.value === "year" ? yearlyValues : monthlyValues);
+// Form sengaja hanya simulasi antarmuka; tidak ada autentikasi atau akun demo.
+document.getElementById("loginForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  closeOverlay();
+  event.currentTarget.reset();
+  showToast("Ini hanya demo tampilan login—dashboard tetap bisa dilihat. 🍃");
+});
+document.getElementById("forgotPassword").addEventListener("click", () => {
+  showToast("Fitur pemulihan akun belum diaktifkan pada demo ini.");
 });

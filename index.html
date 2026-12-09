@@ -3,210 +3,122 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nexus Dashboard</title>
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="description" content="Dashboard Rasa Nusantara — jelajahi dan lestarikan kuliner tradisional Indonesia.">
+  <title>Rasa Nusantara — Dashboard Kuliner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#" aria-label="Nexus beranda">
-        <span class="brand-mark">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 7v10l8 5 8-5V7l-8-5Zm0 3.1 4.8 3L12 11.2 7.2 8.1l4.8-3Zm-5 5.1 3.5 2.2v5.1L7 15.3V10.2Zm6.5 7.3v-5.1l3.5-2.2v5.1l-3.5 2.2Z"/></svg>
-        </span>
-        <span>Nexus</span>
+      <a class="brand" href="#beranda" aria-label="Rasa Nusantara, beranda">
+        <span class="brand-mark" aria-hidden="true">🍃</span>
+        <span>Rasa <b>Nusantara</b></span>
       </a>
-
-      <nav class="nav-menu" aria-label="Menu utama">
-        <p class="nav-label">MENU</p>
-        <button class="nav-item active" data-page="Overview">
-          <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z"/></svg>
-          <span>Overview</span>
-        </button>
-        <button class="nav-item" data-page="Analytics">
-          <svg viewBox="0 0 24 24"><path d="M5 20V10m7 10V4m7 16v-7"/></svg>
-          <span>Analytics</span>
-        </button>
-        <button class="nav-item" data-page="Customers">
-          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m7-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          <span>Customers</span>
-        </button>
-        <button class="nav-item" data-page="Products">
-          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
-          <span>Products</span>
-        </button>
-        <button class="nav-item" data-page="Messages">
-          <svg viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z"/></svg>
-          <span>Messages</span>
-          <span class="nav-badge">4</span>
-        </button>
+      <nav class="nav-menu" aria-label="Navigasi utama">
+        <p class="nav-label">JELAJAHI</p>
+        <a class="nav-item active" href="#beranda" data-page="Beranda"><span class="nav-icon">⌂</span> Beranda</a>
+        <a class="nav-item" href="#hidangan" data-page="Hidangan"><span class="nav-icon">♨</span> Hidangan <span class="nav-badge">12</span></a>
+        <a class="nav-item" href="#daerah" data-page="Jelajah Daerah"><span class="nav-icon">⌖</span> Jelajah Daerah</a>
+        <a class="nav-item" href="#cerita" data-page="Cerita Kuliner"><span class="nav-icon">▤</span> Cerita Kuliner</a>
       </nav>
-
-      <nav class="nav-menu lower-menu" aria-label="Menu lainnya">
-        <p class="nav-label">LAINNYA</p>
-        <button class="nav-item" data-page="Settings">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06-1.42 1.42-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V20h-2v-.08a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06-1.42-1.42.06-.06A1.65 1.65 0 0 0 9.6 15a1.65 1.65 0 0 0-1.51-1H8v-2h.09A1.65 1.65 0 0 0 9.6 10.5a1.65 1.65 0 0 0-.33-1.82l-.06-.06 1.42-1.42.06.06A1.65 1.65 0 0 0 12.51 7a1.65 1.65 0 0 0 1-1.51V5h2v.49A1.65 1.65 0 0 0 16.5 7a1.65 1.65 0 0 0 1.82-.33l.06-.06 1.42 1.42-.06.06A1.65 1.65 0 0 0 19.4 10.5a1.65 1.65 0 0 0 1.51 1H21v2h-.09A1.65 1.65 0 0 0 19.4 15Z"/></svg>
-          <span>Settings</span>
-        </button>
-        <button class="nav-item" id="logoutBtn">
-          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4m7 14 5-5-5-5m5 5H9"/></svg>
-          <span>Log out</span>
-        </button>
-      </nav>
-
-      <div class="sidebar-profile">
-        <div class="avatar">RA</div>
-        <div>
-          <strong>Rizky Aulia</strong>
-          <span>Administrator</span>
+      <div class="sidebar-note">
+        <span class="note-emoji">🌶️</span>
+        <p><strong>Rasa punya cerita.</strong><br>Kenali warisan kuliner dari Sabang sampai Merauke.</p>
+        <a href="#cerita">Baca cerita <span>→</span></a>
+      </div>
+      <div class="sidebar-bottom">
+        <button class="nav-item" id="themeToggle" type="button"><span class="nav-icon">☼</span> Ganti tampilan</button>
+        <div class="sidebar-profile">
+          <div class="avatar">RN</div><div class="profile-copy"><strong>Sahabat Kuliner</strong><span>Pengunjung</span></div>
+          <button class="icon-button" id="loginOpen" type="button" aria-label="Buka login" title="Login">↗</button>
         </div>
-        <button class="icon-button small" aria-label="Opsi profil">•••</button>
       </div>
     </aside>
 
-    <main class="main-content">
+    <main class="main-content" id="beranda">
       <header class="topbar">
-        <button class="icon-button menu-toggle" id="menuToggle" aria-label="Buka menu">
-          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-        <div class="search-box">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-          <input id="globalSearch" type="search" placeholder="Cari data..." aria-label="Cari">
-          <kbd>⌘ K</kbd>
-        </div>
+        <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb">Beranda <span>/</span> <strong>Temukan rasa Indonesia</strong></div>
         <div class="topbar-actions">
-          <button class="icon-button" id="themeToggle" aria-label="Ganti tema">
-            <svg class="moon-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
-          </button>
-          <button class="icon-button notification-button" id="notificationBtn" aria-label="Notifikasi">
-            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-4 13h-4"/></svg>
-            <span class="notification-dot"></span>
-          </button>
-          <div class="top-profile">
-            <div class="avatar">RA</div>
-            <div>
-              <strong>Rizky Aulia</strong>
-              <span>Admin</span>
-            </div>
-          </div>
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="globalSearch" type="search" placeholder="Cari makanan atau daerah..." aria-label="Cari makanan atau daerah"><kbd>⌘ K</kbd></label>
+          <button class="icon-button notification-button" id="notificationBtn" type="button" aria-label="Lihat kabar terbaru">♧<i></i></button>
+          <button class="login-button" id="loginOpenTop" type="button"><span>Masuk</span><b>→</b></button>
         </div>
       </header>
 
-      <div class="dashboard" id="dashboard">
-        <section class="page-heading">
-          <div>
-            <p class="eyebrow">DASHBOARD</p>
-            <h1 id="pageTitle">Good morning, Rizky! <span>👋</span></h1>
-            <p>Berikut ringkasan aktivitas bisnis Anda hari ini.</p>
+      <div class="dashboard">
+        <section class="hero" aria-labelledby="heroTitle">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span> ENSIKLOPEDIA RASA INDONESIA</p>
+            <h1 id="heroTitle">Setiap rasa,<br><em>punya cerita.</em></h1>
+            <p class="hero-description">Dari dapur keluarga hingga meja perayaan—temukan kekayaan kuliner tradisional yang menyatukan kita.</p>
+            <a class="hero-button" href="#hidangan">Jelajahi hidangan <span>→</span></a>
+            <div class="hero-social"><div class="mini-avatars"><span>👩🏽</span><span>👨🏻</span><span>👩🏻</span></div><p><strong>2.400+</strong> pecinta kuliner bergabung</p></div>
           </div>
-          <button class="primary-button" id="downloadBtn">
-            <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg>
-            Download Report
-          </button>
-        </section>
-
-        <section class="stats-grid">
-          <article class="stat-card">
-            <div class="stat-icon purple"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 16l4-5 3 3 5-7"/></svg></div>
-            <div class="stat-info"><span>Total Revenue</span><strong id="revenueValue">$84,254</strong></div>
-            <span class="trend up">↗ 12.5%</span>
-          </article>
-          <article class="stat-card">
-            <div class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2m7.5-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm11.5 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-            <div class="stat-info"><span>Total Customers</span><strong>12,640</strong></div>
-            <span class="trend up">↗ 8.2%</span>
-          </article>
-          <article class="stat-card">
-            <div class="stat-icon orange"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg></div>
-            <div class="stat-info"><span>Total Orders</span><strong>5,420</strong></div>
-            <span class="trend down">↘ 2.4%</span>
-          </article>
-          <article class="stat-card">
-            <div class="stat-icon green"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c0-1.38-1.34-2.5-3-2.5S9 8.12 9 9.5 10.34 12 12 12s3 1.12 3 2.5S13.66 17 12 17s-3-1.12-3-2.5"/></svg></div>
-            <div class="stat-info"><span>Avg. Order Value</span><strong>$156.20</strong></div>
-            <span class="trend up">↗ 4.8%</span>
-          </article>
-        </section>
-
-        <section class="content-grid">
-          <article class="panel chart-panel">
-            <div class="panel-header">
-              <div><h2>Revenue Overview</h2><p>Perbandingan pendapatan bulanan</p></div>
-              <select id="chartPeriod" aria-label="Periode grafik">
-                <option value="year">This Year</option>
-                <option value="month">This Month</option>
-              </select>
-            </div>
-            <div class="chart-summary">
-              <strong>$84,254</strong>
-              <span class="trend up">↗ 12.5%</span>
-            </div>
-            <div class="chart" id="chart" aria-label="Grafik pendapatan">
-              <div class="chart-lines"><i></i><i></i><i></i><i></i><i></i></div>
-              <div class="chart-y"><span>$30k</span><span>$20k</span><span>$10k</span><span>$0</span></div>
-              <div class="bars" id="bars"></div>
-            </div>
-          </article>
-
-          <article class="panel traffic-panel">
-            <div class="panel-header">
-              <div><h2>Traffic Source</h2><p>Pengunjung berdasarkan kanal</p></div>
-              <button class="icon-button small" aria-label="Opsi traffic">•••</button>
-            </div>
-            <div class="donut-wrap">
-              <div class="donut"><div><strong>24.8K</strong><span>Visitors</span></div></div>
-            </div>
-            <div class="legend">
-              <div><span><i class="dot violet"></i>Organic</span><strong>45%</strong></div>
-              <div><span><i class="dot blue-dot"></i>Direct</span><strong>28%</strong></div>
-              <div><span><i class="dot orange-dot"></i>Social</span><strong>17%</strong></div>
-              <div><span><i class="dot green-dot"></i>Referral</span><strong>10%</strong></div>
-            </div>
-          </article>
-        </section>
-
-        <section class="panel table-panel">
-          <div class="panel-header table-heading">
-            <div><h2>Recent Orders</h2><p>Pesanan terbaru dari pelanggan</p></div>
-            <button class="secondary-button" id="viewAllBtn">View All</button>
+          <div class="hero-art" role="img" aria-label="Hidangan nasi tradisional dengan lauk dan sambal">
+            <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1200&q=85" alt="Sajian nasi dan lauk khas Indonesia di atas piring" onerror="this.style.display='none'">
+            <div class="hero-caption"><span>🍛</span><div><strong>Nasi tumpeng</strong><small>Jawa • Simbol rasa syukur</small></div><span class="caption-arrow">↗</span></div>
+            <span class="art-stamp">DARI<br><b>NUSANTARA</b></span>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Customer</th><th>Order ID</th><th>Product</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
-              <tbody id="ordersTable">
-                <tr><td><div class="customer"><div class="customer-avatar a1">MS</div><div><strong>Maria Santoso</strong><span>maria@example.com</span></div></div></td><td>#NX-10842</td><td>Nexus Pro Plan</td><td>$1,250.00</td><td><span class="status completed">Completed</span></td><td>Dec 09, 2026</td></tr>
-                <tr><td><div class="customer"><div class="customer-avatar a2">DP</div><div><strong>David Putra</strong><span>david@example.com</span></div></div></td><td>#NX-10841</td><td>Analytics Suite</td><td>$840.00</td><td><span class="status pending">Pending</span></td><td>Dec 09, 2026</td></tr>
-                <tr><td><div class="customer"><div class="customer-avatar a3">SA</div><div><strong>Siti Aminah</strong><span>siti@example.com</span></div></div></td><td>#NX-10840</td><td>Cloud Storage</td><td>$320.00</td><td><span class="status completed">Completed</span></td><td>Dec 08, 2026</td></tr>
-                <tr><td><div class="customer"><div class="customer-avatar a4">BM</div><div><strong>Budi Mahendra</strong><span>budi@example.com</span></div></div></td><td>#NX-10839</td><td>Team License</td><td>$1,680.00</td><td><span class="status canceled">Canceled</span></td><td>Dec 08, 2026</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <div class="hero-decoration" aria-hidden="true">✳</div>
         </section>
+
+        <section class="stats-grid" aria-label="Ringkasan koleksi kuliner">
+          <article class="stat-card"><span class="stat-icon coral">🍲</span><div><span>Hidangan terdokumentasi</span><strong>1.280</strong></div><span class="stat-meta">dari seluruh Indonesia</span></article>
+          <article class="stat-card"><span class="stat-icon green">📍</span><div><span>Daerah kuliner</span><strong>38</strong></div><span class="stat-meta">provinsi terjelajahi</span></article>
+          <article class="stat-card"><span class="stat-icon yellow">🌿</span><div><span>Bahan rempah pilihan</span><strong>156</strong></div><span class="stat-meta">warisan alam Nusantara</span></article>
+          <article class="stat-card"><span class="stat-icon lilac">♡</span><div><span>Resep tersimpan</span><strong id="savedCount">24</strong></div><span class="stat-meta">oleh komunitas</span></article>
+        </section>
+
+        <section class="section-block" id="hidangan">
+          <div class="section-heading"><div><p class="eyebrow">PILIHAN MINGGU INI</p><h2>Kenalan dengan <em>rasanya</em></h2><p>Hidangan istimewa dari berbagai penjuru negeri.</p></div><a class="text-link" href="#menu">Lihat semua hidangan <span>→</span></a></div>
+          <div class="category-row" role="group" aria-label="Filter hidangan">
+            <button class="category-chip active" data-filter="all" type="button">Semua <span>06</span></button>
+            <button class="category-chip" data-filter="berat" type="button">🍚 Makanan berat</button>
+            <button class="category-chip" data-filter="jajanan" type="button">🥮 Jajanan</button>
+            <button class="category-chip" data-filter="minuman" type="button">🧉 Minuman</button>
+          </div>
+          <div class="food-grid" id="foodGrid">
+            <article class="food-card" data-category="berat" data-search="rendang padang sumatera barat daging"><div class="food-image"><img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80" alt="Rendang daging khas Padang" loading="lazy"><span class="food-tag">SUMATERA BARAT</span><button class="save-button" type="button" aria-label="Simpan Rendang" aria-pressed="false">♡</button></div><div class="food-body"><div class="food-title"><h3>Rendang</h3><span>🔥 4.9</span></div><p>Dimasak perlahan dengan santan dan rempah pilihan hingga kaya rasa.</p><div class="food-footer"><span>🥩 Makanan berat</span><button class="detail-button" type="button" data-food="Rendang">Kenali <b>↗</b></button></div></div></article>
+            <article class="food-card" data-category="berat" data-search="gudeg yogyakarta nangka jawa"><div class="food-image"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" alt="Hidangan tradisional gudeg dengan lauk" loading="lazy"><span class="food-tag">YOGYAKARTA</span><button class="save-button" type="button" aria-label="Simpan Gudeg" aria-pressed="false">♡</button></div><div class="food-body"><div class="food-title"><h3>Gudeg</h3><span>🌿 4.8</span></div><p>Nangka muda dimasak lama dalam kuah santan, manis dan hangat.</p><div class="food-footer"><span>🍚 Makanan berat</span><button class="detail-button" type="button" data-food="Gudeg">Kenali <b>↗</b></button></div></div></article>
+            <article class="food-card" data-category="jajanan" data-search="klepon jajanan pasar jawa pandan gula merah"><div class="food-image"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80" alt="Aneka kue tradisional berwarna cerah" loading="lazy"><span class="food-tag">JAJANAN PASAR</span><button class="save-button" type="button" aria-label="Simpan Klepon" aria-pressed="false">♡</button></div><div class="food-body"><div class="food-title"><h3>Klepon</h3><span>🥥 4.9</span></div><p>Jajanan pandan berbalut kelapa dengan kejutan gula merah lumer.</p><div class="food-footer"><span>🥮 Jajanan</span><button class="detail-button" type="button" data-food="Klepon">Kenali <b>↗</b></button></div></div></article>
+            <article class="food-card" data-category="minuman" data-search="wedang jahe minuman rempah jawa hangat"><div class="food-image"><img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=80" alt="Minuman hangat tradisional" loading="lazy"><span class="food-tag">JAWA TENGAH</span><button class="save-button" type="button" aria-label="Simpan Wedang Jahe" aria-pressed="false">♡</button></div><div class="food-body"><div class="food-title"><h3>Wedang Jahe</h3><span>☕ 4.7</span></div><p>Racikan jahe hangat yang menemani obrolan di malam hari.</p><div class="food-footer"><span>🧉 Minuman</span><button class="detail-button" type="button" data-food="Wedang Jahe">Kenali <b>↗</b></button></div></div></article>
+            <article class="food-card" data-category="berat" data-search="papeda ikan kuah kuning papua maluku sagu"><div class="food-image"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80" alt="Hidangan berkuah dengan sayuran dan rempah" loading="lazy"><span class="food-tag">PAPUA & MALUKU</span><button class="save-button" type="button" aria-label="Simpan Papeda" aria-pressed="false">♡</button></div><div class="food-body"><div class="food-title"><h3>Papeda</h3><span>🐟 4.8</span></div><p>Sagu lembut yang nikmat disantap bersama ikan kuah kuning.</p><div class="food-footer"><span>🍚 Makanan berat</span><button class="detail-button" type="button" data-food="Papeda">Kenali <b>↗</b></button></div></div></article>
+            <article class="food-card" data-category="jajanan" data-search="serabi solo santan kue jawa tengah"><div class="food-image"><img src="https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=800&q=80" alt="Kue tradisional yang baru dipanggang" loading="lazy"><span class="food-tag">SURAKARTA</span><button class="save-button" type="button" aria-label="Simpan Serabi Solo" aria-pressed="false">♡</button></div><div class="food-body"><div class="food-title"><h3>Serabi Solo</h3><span>🥥 4.6</span></div><p>Pinggiran renyah dan bagian tengah lembut dengan aroma santan.</p><div class="food-footer"><span>🥮 Jajanan</span><button class="detail-button" type="button" data-food="Serabi Solo">Kenali <b>↗</b></button></div></div></article>
+          </div>
+          <p class="empty-state" id="emptyState" hidden>Belum ada hidangan yang cocok. Coba kata pencarian lain, ya.</p>
+        </section>
+
+        <section class="bottom-grid" id="daerah">
+          <article class="panel region-panel"><div class="panel-heading"><div><p class="eyebrow">DARI SABANG SAMPAI MERAUKE</p><h2>Jelajah <em>daerah</em></h2></div><span class="heading-icon">⌖</span></div><p class="panel-description">Setiap daerah punya cara unik meracik rasa. Pilih wilayah untuk mulai menjelajah.</p><div class="region-list"><a href="#hidangan"><span>🌋</span><span><strong>Sumatera</strong><small>Rendang, pempek, mie Aceh</small></span><b>→</b></a><a href="#hidangan"><span>🌾</span><span><strong>Jawa & Bali</strong><small>Gudeg, rawon, ayam betutu</small></span><b>→</b></a><a href="#hidangan"><span>🌊</span><span><strong>Kalimantan & Sulawesi</strong><small>Soto Banjar, coto Makassar</small></span><b>→</b></a><a href="#hidangan"><span>🐚</span><span><strong>Maluku & Papua</strong><small>Papeda, ikan kuah kuning</small></span><b>→</b></a></div></article>
+          <article class="quote-card" id="cerita"><span class="quote-mark">“</span><p class="eyebrow">CERITA DI BALIK RASA</p><blockquote>Makanan bukan hanya tentang rasa, tapi juga tentang siapa yang memasak dan cerita yang dibagikan.</blockquote><div class="quote-author"><span>✿</span><div><strong>Warisan dari dapur kita</strong><small>Catatan kuliner Nusantara</small></div></div><span class="quote-leaf">✳</span></article>
+        </section>
+        <footer class="footer"><span>🍃 Rasa Nusantara</span><span>Merayakan cerita dalam setiap hidangan Indonesia.</span><a href="#beranda">Kembali ke atas ↑</a></footer>
       </div>
     </main>
   </div>
 
   <div class="overlay" id="overlay"></div>
-
-  <div class="login-modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <section class="login-modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle" aria-hidden="true">
     <div class="login-card">
-      <button class="icon-button login-close" id="loginClose" aria-label="Tutup">×</button>
-      <div class="login-brand"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M12 2 4 7v10l8 5 8-5V7l-8-5Zm0 3.1 4.8 3L12 11.2 7.2 8.1l4.8-3Z"/></svg></span><strong>Nexus</strong></div>
-      <h2 id="loginTitle">Selamat datang kembali</h2>
-      <p>Masuk untuk mengelola dashboard Anda.</p>
+      <button class="icon-button login-close" id="loginClose" type="button" aria-label="Tutup login">×</button>
+      <div class="login-brand"><span class="brand-mark">🍃</span><strong>Rasa Nusantara</strong></div>
+      <p class="eyebrow">SENANG BERTEMU KEMBALI</p><h2 id="loginTitle">Masuk ke ruang rasa</h2>
+      <p>Login ini hanya tampilan demo. Dashboard dan koleksi kuliner tetap bisa dijelajahi tanpa akun.</p>
       <form id="loginForm">
-        <label>Email<input type="email" value="admin@nexus.com" required></label>
-        <label>Password<div class="password-field"><input id="passwordInput" type="password" value="admin123" required><button type="button" id="passwordToggle" aria-label="Tampilkan password">Lihat</button></div></label>
-        <div class="login-options"><label><input type="checkbox" checked> Ingat saya</label><a href="#">Lupa password?</a></div>
-        <button class="primary-button login-submit" type="submit">Masuk ke Dashboard</button>
+        <label for="emailInput">Email</label><input id="emailInput" type="email" placeholder="nama@email.com" autocomplete="email" required>
+        <label for="passwordInput">Kata sandi</label><div class="password-field"><input id="passwordInput" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required><button type="button" id="passwordToggle" aria-label="Tampilkan kata sandi">Lihat</button></div>
+        <div class="login-options"><label class="remember"><input type="checkbox"> Ingat saya</label><button type="button" class="forgot-link" id="forgotPassword">Lupa kata sandi?</button></div>
+        <button class="hero-button login-submit" type="submit">Masuk <span>→</span></button>
       </form>
+      <p class="demo-note">✨ Form ini hanya demonstrasi visual, tidak memverifikasi atau menyimpan akun.</p>
     </div>
-  </div>
-
-  <div class="toast" id="toast"><span id="toastIcon">✓</span><p id="toastMessage">Berhasil</p></div>
-
+  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span>✓</span><p id="toastMessage">Siap!</p></div>
   <script src="script.js"></script>
 </body>
 </html>
